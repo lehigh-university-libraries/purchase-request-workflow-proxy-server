@@ -4,4 +4,13 @@
     'github>lehigh-university-libraries/renovate-config',
     'github>lehigh-university-libraries/renovate-config:weeklyBump.json5',
   ],
+  packageRules: [
+    {
+      // Production runs Java 21. Hold Java major upgrades until the servers are
+      // upgraded; request one via the checkbox on the Dependency Dashboard.
+      matchDepNames: ['java-jdk'],
+      matchUpdateTypes: ['major'],
+      dependencyDashboardApproval: true,
+    },
+  ],
 }
