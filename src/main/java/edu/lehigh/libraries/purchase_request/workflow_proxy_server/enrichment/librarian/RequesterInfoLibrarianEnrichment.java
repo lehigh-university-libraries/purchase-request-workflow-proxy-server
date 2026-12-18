@@ -33,12 +33,14 @@ public class RequesterInfoLibrarianEnrichment implements EnrichmentService {
 
     private final Pattern REQUESTER_INFO_DEPARTMENT_PATTERN;
     private final String REQUESTER_BUT_NO_DEPARTMENT_USERNAME;
+    private final String FALLBACK_USERNAME;
 
     RequesterInfoLibrarianEnrichment(EnrichmentManager manager, WorkflowService workflowService, Config config) {
         this.workflowService = workflowService;
         connection = new LibrarianDataConnection(config);
 
         REQUESTER_BUT_NO_DEPARTMENT_USERNAME = config.getLibrarian().getRequesterInfo().getRequesterButNoDepartmentUsername();
+        FALLBACK_USERNAME = config.getLibrarian().getRequesterInfo().getFallbackUsername();
         REQUESTER_INFO_DEPARTMENT_PATTERN = config.getLdap().getRequesterInfoDepartmentPattern();
 
         manager.addListener(this, 1000);
@@ -77,6 +79,11 @@ public class RequesterInfoLibrarianEnrichment implements EnrichmentService {
         else {
             log.debug("No requester info [" + purchaseRequest.getRequesterInfo() 
                 + "] or no pattern [" + REQUESTER_INFO_DEPARTMENT_PATTERN + "]");
+            if (FALLBACK_USERNAME != null) {
+                log.debug("Assigning fallback librarian " + FALLBACK_USERNAME);
+                workflowService.enrich(purchaseRequest, EnrichmentType.LIBRARIANS,
+                    Arrays.asList(new String[] { FALLBACK_USERNAME } ));
+            }
         }
     }
 

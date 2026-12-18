@@ -445,6 +445,7 @@ Librarian Enrichment makes use of a separate [Librarian Call Numbers](https://gi
 | workflow.librarian.call-numbers.no-call-number-username | Username of a librarian to assign if the request has no call number (after [Identifiers Enrichment](#identifiers-enrichment-section)). | N |
 | workflow.librarian.requester-info.enabled | `true` to enable librarian enrichment by requster. | N |
 | workflow.librarian.requester-info.requester-but-no-department-username | Username of a librarian to assign if the request has a requester with no associated department. | N |
+| workflow.librarian.requester-info.fallback-username | Username of a librarian to assign if the request has no requester info (or `workflow.ldap.requester-info-department-pattern` is not set).  Since requester info enrichment runs before call number enrichment, setting this prevents call number enrichment (if also enabled) from assigning a librarian. | N |
 
 ### Priority Enrichment Section
 

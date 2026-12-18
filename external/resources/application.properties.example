@@ -185,6 +185,7 @@ workflow.librarian.call-numbers.enabled=false
 workflow.librarian.call-numbers.no-call-number-username=librarians
 workflow.librarian.requester-info.enabled=true
 workflow.librarian.requester-info.requester-but-no-department-username=librarians
+workflow.librarian.requester-info.fallback-username=librarians
 
 
 # Priority Enrichment

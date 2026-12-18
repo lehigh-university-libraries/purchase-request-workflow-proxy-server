@@ -655,7 +655,12 @@ public class Config {
              * Username of a librarian to assign if the request has a requester with no associated department.
              */
             private String requesterButNoDepartmentUsername = null;
-    
+
+            /**
+             * Optional username of a librarian to assign if the request has no requester info.
+             */
+            private String fallbackUsername = null;
+
         }
     
     }
